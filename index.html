@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Up the Heights · Columbia Heights, DC</title>
+  <meta name="description" content="Clean Up the Heights is ANC 1A’s neighborhood-wide cleanup for Columbia Heights: tell 311, pitch in at a cleanup, take on a block, and see live progress.">
+  <meta property="og:title" content="Clean Up the Heights">
+  <meta property="og:description" content="Columbia Heights, block by block — with live progress from Open Data DC.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/anc1a-logo.png">
+  <meta name="theme-color" content="#111418">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Floating capsule navigation -->
+  <header class="capsule-wrap" id="top">
+    <div class="capsule">
+      <a class="cap-brand" href="#top" aria-label="Clean Up the Heights home">
+        <span class="wm" aria-hidden="true"><span class="wm-1">clean up</span><span class="wm-2">the heights</span></span>
+      </a>
+      <nav id="nav" class="cap-nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#who">Partners</a>
+        <a href="#progress">Progress</a>
+        <a href="#block">Map</a>
+        <a href="#report">311</a>
+      </nav>
+      <a class="cap-cta" href="signup.html"><i data-icon="hands"></i><span>Volunteer</span></a>
+      <button class="cap-menu" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section id="about" class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1><span class="l1">Clean up</span><span class="l2">the Heights.</span></h1>
+          <p class="hero-lede">Every block in Columbia Heights deserves clean sidewalks, cared-for tree boxes and public spaces we’re proud of. This is how neighbors, the Commission and District agencies get there together — and keep it that way.</p>
+          <p class="hero-sub">Clean Up the Heights puts the Columbia Heights Neighborhood Cleanup Plan to work in all five subareas — the corridors, plazas, parks and alleys we share.</p>
+          <div class="btn-row">
+            <a class="btn btn-sun" href="#progress"><i data-icon="chart"></i>See the progress</a>
+            <a class="btn btn-line-ink" href="signup.html"><i data-icon="hand"></i>Pitch in</a>
+          </div>
+        </div>
+        <div class="hero-art collage" id="collage" aria-hidden="true"></div>
+      </div>
+      <div class="ticker" aria-label="Live neighborhood figures">
+        <div class="ticker-track" id="ticker">
+          <span><b>5</b> subareas</span><span><b>100+</b> new trees planned</span><span><b>15+</b> public art sites</span><span><b>~23,000</b> neighbors</span><span><b>1</b> plan, adopted July 15, 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partnership band -->
+    <section class="partners-band" aria-label="Agencies and partners">
+      <p class="pb-k">Working in coordination with</p>
+      <ul class="lockups" id="logoRow"></ul>
+    </section>
+
+    <!-- Agencies and partners -->
+    <section id="who" class="container sec">
+      <div class="agency-card">
+        <h2>Which agencies and partners are behind Clean Up the Heights?</h2>
+        <p class="agency-sub">District agencies, community partners and neighbors — working one plan, block by block:</p>
+        <div class="agency-split">
+          <ul class="agency-list" id="agencyList"></ul>
+          <div class="agency-tiles" id="agencyTiles"></div>
+        </div>
+        <p class="agency-note">Agencies are listed because the plan names them for coordination. Volunteer effort supplements — never replaces — District service delivery.</p>
+      </div>
+    </section>
+
+    <!-- Dark band: 311, pitch in, plan -->
+    <section class="band" id="report">
+      <div class="container">
+        <div class="band-card report">
+          <div class="report-text">
+            <p class="eyebrow-sun">See it? Say it.</p>
+            <h2>Spotted a problem? Tell&nbsp;311.</h2>
+            <p class="lead-sun">It counts: every request is logged, routed to the agency responsible, and tracked until it’s closed.</p>
+            <p>Illegal dumping, an overflowing litter can, graffiti, a struggling tree, a dark alley: report it by phone, text, app or online. Litter, dumping and graffiti reports also feed your subarea’s baseline under the plan, so the more neighbors report, the clearer the picture gets.</p>
+            <div class="btn-row report-btns">
+              <a class="btn btn-pill-dark js-311-about" href="#" target="_blank" rel="noopener">Learn more</a>
+              <a class="btn btn-pill-dark js-311-portal" href="#" target="_blank" rel="noopener">Online request</a>
+              <a class="btn btn-pill-sun js-311-app" href="#" target="_blank" rel="noopener">Get the app</a>
+              <a class="btn btn-pill-dark" href="tel:311">Call 311</a>
+              <a class="btn btn-pill-dark" href="sms:32311">Text 32311</a>
+            </div>
+            <p class="small-light">For emergencies, call 911.</p>
+          </div>
+          <aside class="report-side">
+            <div class="phone" aria-live="polite">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <p class="phone-top"><span>Clean Up the Heights</span><span>311</span></p>
+                <p class="phone-h">Latest cleanup report</p>
+                <div class="latest">
+                  <p class="latest-k"><span class="live-dot"></span>Just reported in ANC 1A</p>
+                  <p class="latest-t" id="ticketType">Loading…</p>
+                  <p class="latest-a" id="ticketAddr"></p>
+                  <p class="latest-s" id="ticketMeta"></p>
+                </div>
+                <p class="phone-how">How it works</p>
+                <ol class="phone-steps">
+                  <li><b>Spot it</b><span>Dumping, graffiti, a full litter can</span></li>
+                  <li><b>Report it</b><span>Online, app, call or text 311</span></li>
+                  <li><b>Track it</b><span>Every request is public until closed</span></li>
+                </ol>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="band-split" id="pitch-in">
+          <div class="band-card pad">
+            <p class="eyebrow-sun">Pitch in</p>
+            <h2>Bring a friend, a pair of gloves, or a whole block club</h2>
+            <ul class="ways">
+              <li><span class="way-n">1</span><div><b>Join a cleanup.</b> Commission-posted cleanups are open to everyone.<ul class="mini-events" id="eventList"></ul></div></li>
+              <li><span class="way-n">2</span><div><b>Host one on your block.</b> Plan it in the Clean &amp; Green hub with an organizer contact, date, meeting spot and headcount. Supplies come through DPW’s <a class="js-helping" href="#" target="_blank" rel="noopener">Helping Hand</a> program.</div></li>
+              <li><span class="way-n">3</span><div><b>Adopt a block.</b> Take on a stretch for the long run through Adopt-A-Block. The plan flags Irving St / Park Rd and the blocks around the Civic Plaza first.</div></li>
+              <li><span class="way-n">4</span><div><b>Be a block captain.</b> One neighbor per block who knows the alley, the tree boxes and the people.</div></li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn btn-coral" href="signup.html"><i data-icon="hands"></i>Sign up to volunteer</a>
+              <a class="btn btn-line-light js-dashboard" href="#" target="_blank" rel="noopener">Plan a cleanup ↗</a>
+              <a class="btn btn-line-light js-adopt" href="#" target="_blank" rel="noopener">Adopt-A-Block ↗</a>
+            </div>
+          </div>
+          <div class="band-card pad">
+            <p class="eyebrow-sun">The plan behind it</p>
+            <h2>Built by neighbors, adopted by the Commission</h2>
+            <p>The <strong>Columbia Heights Neighborhood Cleanup Plan</strong> came out of more than two years of work by ANC 1A’s Permanent Special Committee on Public Life and Neighborhood Planning with residents, agency partners and community stakeholders. The Commission adopted it on July 15, 2026, in <a class="js-resolution" href="#" target="_blank" rel="noopener">Resolution R26-0037</a>.</p>
+            <p>Instead of one-day pickups that fade in a week, it goes after what’s underneath — dumping hot spots, tired tree boxes, cracked sidewalks, graffiti and neglected public space — with a work plan for each subarea, a pilot zone to prove the model, and quarterly public reporting.</p>
+            <div class="plan-stats" id="programs"></div>
+            <p class="small-light"><a class="js-resolution" href="#" target="_blank" rel="noopener">Read the plan (PDF)</a> · <a class="js-report" href="#" target="_blank" rel="noopener">Committee report (PDF)</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section id="progress" class="sec-progress">
+      <div class="container">
+        <div class="dash">
+          <div class="dash-head">
+            <div>
+              <p class="eyebrow">Live progress</p>
+              <h2>How the neighborhood is doing</h2>
+              <p class="muted">Straight from District 311 and Office of the Clean City records, every time this page loads.</p>
+            </div>
+            <div class="dash-controls">
+              <span class="live" id="livePill"><span class="live-dot"></span>Live</span>
+              <select id="scopeSub" aria-label="Filter by subarea"></select>
+              <select id="scopeSmd" aria-label="Filter by single-member district"></select>
+            </div>
+          </div>
+
+          <div class="summary">
+            <div class="summary-copy">
+              <p class="summary-k"><i data-icon="chart"></i>The short version</p>
+              <p class="summary-t" id="summary">Connecting to Open Data DC…</p>
+            </div>
+            <div class="summary-num">
+              <p class="summary-nk" id="totalLabel">311 cleanup requests closed</p>
+              <p class="summary-n" id="totalNum">—</p>
+              <p class="summary-s" id="liveStatus" role="status"></p>
+            </div>
+          </div>
+
+          <div class="dash-sub">
+            <h3>Requests closed, by type</h3>
+            <p class="muted small">311 cleanup requests resolved by District agencies</p>
+          </div>
+          <div class="stat-grid" id="catTiles"></div>
+
+          <div class="dash-sub"><h3>Neighbors pitching in</h3></div>
+          <div class="stat-grid four" id="stewTiles"></div>
+
+          <details class="ind">
+            <summary><span><i data-icon="shield"></i>The plan’s nine measures</span><span class="muted small" id="indCaption">Section VII of the plan</span></summary>
+            <ol class="ind-list" id="indicators"></ol>
+          </details>
+          <p class="notice">The Commission is documenting baseline conditions in each subarea and will report against them every quarter. Figures here are District data as published, read live in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map: full-bleed, dark -->
+    <section id="block" class="map-sec">
+      <div class="container map-intro">
+        <p class="eyebrow-sun">Your block</p>
+        <h2>What’s planned where you live</h2>
+        <p>Look up an address or pick a subarea to see its focus, your commissioner, whether the Clean Team covers it, and what’s been reported nearby.</p>
+      </div>
+      <div class="map-stage">
+        <div id="map" aria-label="Map of Columbia Heights subareas"></div>
+        <div class="map-search">
+          <div class="seg"><button type="button" class="seg-on" id="segFind">Find your subarea</button><a class="js-dashboard" href="#" target="_blank" rel="noopener">Volunteer Hub ↗</a></div>
+          <div class="search">
+            <label for="addr" class="sr">Look up an address</label>
+            <i data-icon="search"></i>
+            <input id="addr" type="search" placeholder="Look up an address…" autocomplete="off" aria-controls="addrList">
+            <button id="addrGo" type="button" class="btn btn-sun btn-sm">Go</button>
+            <ul id="addrList" class="suggest" role="listbox" hidden></ul>
+          </div>
+          <p class="map-chip"><i data-icon="calendar"></i><span id="mapChip">Pick a subarea for its maintenance rotation.</span></p>
+        </div>
+        <aside class="map-drawer" id="mapPanel" aria-live="polite"></aside>
+        <div class="map-rail" id="mapLegend" role="group" aria-label="Subareas"></div>
+        <p class="map-state" id="mapState">Loading boundaries…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="foot-cta">
+      <div class="container foot-cta-in">
+        <h2>Every block.<br>Every neighbor.</h2>
+        <div>
+          <p>Two hours, a pair of gloves and a few neighbors can change how a block feels. Sign up and we’ll match you with a cleanup near you.</p>
+          <div class="btn-row">
+            <a class="btn btn-ink" href="signup.html"><i data-icon="hands"></i>Volunteer</a>
+            <a class="btn btn-line-ink js-311-portal" href="#" target="_blank" rel="noopener">Report to 311 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-main">
+      <div class="container foot-cols">
+        <div>
+          <p class="foot-h">Get involved</p>
+          <a href="signup.html">Volunteer sign-up</a>
+          <a class="js-dashboard" href="#" target="_blank" rel="noopener">Plan a cleanup</a>
+          <a class="js-adopt" href="#" target="_blank" rel="noopener">Adopt-A-Block</a>
+        </div>
+        <div>
+          <p class="foot-h">Report it</p>
+          <a class="js-311-portal" href="#" target="_blank" rel="noopener">311.dc.gov</a>
+          <a href="tel:311">Call 311</a>
+          <a href="sms:32311">Text 32311</a>
+        </div>
+        <div>
+          <p class="foot-h">The plan</p>
+          <a class="js-resolution" href="#" target="_blank" rel="noopener">Resolution &amp; plan (PDF)</a>
+          <a class="js-report" href="#" target="_blank" rel="noopener">Committee report (PDF)</a>
+          <a class="js-anc" href="#" target="_blank" rel="noopener">anc1a.org</a>
+        </div>
+        <div class="foot-anc">
+          <span class="wm wm-foot wm-lg" aria-hidden="true"><span class="wm-1">clean up</span><span class="wm-2">the heights</span></span>
+          <img src="assets/img/anc1a-logo-240.png" alt="ANC 1A" width="56" height="56">
+          <p>A program of Advisory Neighborhood Commission 1A, Columbia Heights. <a class="js-contact" href="#">Contact the committee</a></p>
+        </div>
+      </div>
+      <p class="foot-mega" aria-hidden="true">THE HEIGHTS</p>
+      <div class="container foot-base">
+        <p>Agencies appear because the plan names them for coordination; this site isn’t run by them.</p>
+        <p>Data: Open Data DC &amp; DC GIS, read live in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="assets/vendor/turf.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/progress.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/live.js"></script>
+</body>
+</html>

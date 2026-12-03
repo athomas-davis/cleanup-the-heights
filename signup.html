@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volunteer · Clean Up the Heights</title>
+  <meta name="description" content="Sign up to volunteer with Clean Up the Heights in Columbia Heights. Choose your district, preferred cleanup zone and the beautification work you enjoy.">
+  <meta property="og:title" content="Volunteer with Clean Up the Heights">
+  <meta property="og:description" content="Pick your zone and what you like to do — the Commission will match you with cleanups near you.">
+  <meta property="og:image" content="assets/img/anc1a-logo.png">
+  <meta name="theme-color" content="#111418">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="su-page">
+  <a class="skip" href="#form">Skip to the form</a>
+
+  <header class="capsule-wrap">
+    <div class="capsule">
+      <a class="cap-brand" href="index.html" aria-label="Clean Up the Heights home">
+        <span class="wm" aria-hidden="true"><span class="wm-1">clean up</span><span class="wm-2">the heights</span></span>
+      </a>
+      <a class="cap-cta" href="index.html" style="margin-left:auto;background:rgba(255,255,255,.1)">← <span>Back to the site</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="su-hero">
+      <div class="container">
+        <p class="hero-kicker"><span></span>Volunteer sign-up</p>
+        <h1>Lend a hand on <span>your block.</span></h1>
+        <p class="su-lede">Tell us where you live, where you’d like to work and what you enjoy. The Commission’s Public Life committee and your commissioner will reach out when there’s a cleanup that fits.</p>
+      </div>
+    </section>
+
+    <section class="container su-values" aria-label="What you’re signing up for">
+      <div class="su-val"><span class="su-ico t-green"><i data-icon="users"></i></span><div><b>Show up for your block</b><p>Neighbor-led cleanups in your subarea — usually a couple of hours, gloves and bags provided.</p></div></div>
+      <div class="su-val"><span class="su-ico t-gold"><i data-icon="tree"></i></span><div><b>Care for what we plant</b><p>Tree boxes, plaza gardens and medians thrive when someone waters and weeds them between agency visits.</p></div></div>
+      <div class="su-val"><span class="su-ico t-coral"><i data-icon="shield"></i></span><div><b>Help it last</b><p>Adopt a block, be a block captain, or help a building get its trash storage right.</p></div></div>
+    </section>
+
+    <section class="container su-wrap">
+      <form class="su-form" id="form" novalidate>
+        <fieldset class="su-step">
+          <legend><span>1</span>About you</legend>
+          <div class="fgrid">
+            <label>First name *<input name="firstName" autocomplete="given-name" required></label>
+            <label>Last name *<input name="lastName" autocomplete="family-name" required></label>
+            <label>Email *<input name="email" type="email" autocomplete="email" required></label>
+            <label>Mobile phone *<input name="phone" type="tel" autocomplete="tel" placeholder="(202) 555-0100" required></label>
+            <label>Preferred language
+              <select name="language">
+                <option>English</option><option>Español</option><option>አማርኛ (Amharic)</option><option>Tiếng Việt</option><option>中文</option><option>Français</option><option>Other</option>
+              </select>
+            </label>
+            <label>Signing up a group?
+              <select name="group" id="groupSel">
+                <option value="">Just me</option><option>Block club / tenants’ association</option><option>Business</option><option>Faith community</option><option>School or youth group</option><option>Nonprofit</option><option>Friends &amp; family</option>
+              </select>
+            </label>
+            <label class="span2 hidden" id="groupSizeWrap">Group name and size<input name="groupSize" placeholder="e.g. Kenyon Street block club, about 8 people"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="su-step">
+          <legend><span>2</span>Where you’ll help</legend>
+          <label class="span2 addr-wrap">Home address
+            <span class="fine">We look it up to find your district, then keep only your block.</span>
+            <div class="search su-search">
+              <i data-icon="search"></i>
+              <input id="addr" type="search" placeholder="Start typing your address…" autocomplete="off" aria-controls="addrList">
+              <ul id="addrList" class="suggest" role="listbox" hidden></ul>
+            </div>
+          </label>
+          <p class="addr-found fine" id="addrFound" hidden></p>
+          <div class="fgrid">
+            <label>Your district (SMD) *
+              <select name="smd" id="smd" required>
+                <option value="">Choose your SMD…</option>
+              </select>
+              <span class="fine" id="smdHint">Not sure? Look up your address above.</span>
+            </label>
+            <label>Your commissioner
+              <input id="comName" readonly tabindex="-1" placeholder="Appears when you pick a district">
+            </label>
+          </div>
+          <div class="zone-head">
+            <p class="q">Preferred cleanup zone *</p>
+            <p class="fine" id="zoneHint">Choose the subarea you’d most like to work in.</p>
+          </div>
+          <div class="zones" id="zones" role="radiogroup" aria-label="Preferred cleanup zone"></div>
+        </fieldset>
+
+        <fieldset class="su-step">
+          <legend><span>3</span>Cleanup &amp; beautification interests</legend>
+          <p class="fine">Pick as many as you like.</p>
+          <div class="ichips" id="interests"></div>
+        </fieldset>
+
+        <fieldset class="su-step">
+          <legend><span>4</span>When you’re free</legend>
+          <div class="tags" id="avail"></div>
+          <label class="span2 mt-s">Anything else we should know?<textarea name="notes" rows="3" placeholder="Accessibility needs, skills, a specific block or tree box you care about…"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required> <span>It’s OK for ANC 1A and my commissioner to contact me about Clean Up the Heights cleanups and updates. *</span></label>
+          <label class="hp" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+        </fieldset>
+
+        <div class="su-submit">
+          <button class="btn btn-coral" type="submit" id="submitBtn"><i data-icon="hands"></i>Count me in</button>
+          <p class="form-msg" id="msg" role="status"></p>
+        </div>
+      </form>
+
+      <div class="su-done" id="done" hidden tabindex="-1">
+        <span class="su-done-ico"><i data-icon="sprout"></i></span>
+        <h2>You’re on the list, <span id="doneName"></span>!</h2>
+        <p id="doneText"></p>
+        <ul class="su-next">
+          <li>Watch for an email about the next cleanup in your zone.</li>
+          <li>See what’s planned on your block on the <a href="index.html#block">subarea map</a>.</li>
+          <li>Spot something now? <a class="js-311-portal" href="#" target="_blank" rel="noopener">Report it to 311</a>.</li>
+        </ul>
+        <div class="btn-row"><a class="btn btn-ink" href="index.html">Back to Clean Up the Heights</a><button class="btn btn-line-ink" type="button" id="again">Sign up someone else</button></div>
+      </div>
+      <p class="su-privacy"><b>How we use your information.</b> Your sign-up goes to ANC 1A’s volunteer list and to your district’s commissioner. We keep only the block you live on — not your full address — and never share your details outside the Commission.</p>
+    </section>
+  </main>
+
+  <section class="partners-band" aria-label="Agencies and partners">
+    <p class="pb-k">Working in coordination with</p>
+    <ul class="lockups" id="logoRow"></ul>
+  </section>
+
+  <footer class="su-foot">
+    <div class="container su-foot-in">
+      <span class="wm wm-foot" aria-hidden="true"><span class="wm-1">clean up</span><span class="wm-2">the heights</span></span>
+      <p>A program of <a class="js-anc" href="#" target="_blank" rel="noopener">Advisory Neighborhood Commission 1A</a>, Columbia Heights. Questions? <a class="js-contact" href="#">Email the committee</a>.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/signup.js"></script>
+</body>
+</html>
