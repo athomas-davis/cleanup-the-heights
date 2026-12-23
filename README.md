@@ -8,21 +8,25 @@ Two pages: `index.html` (the program site) and `signup.html` (volunteer sign-up)
 
 | Section | What it does |
 |---|---|
-| Hero | Mission, an illustrated rowhouse block, and key plan figures |
-| Three ways to help | Tell 311 · Show up · Take a block |
-| Live progress | A plain-language summary, 311 cleanup requests closed, closed vs. open by type, neighbor stewardship, and the plan's nine measures, filterable by subarea or SMD |
-| Your block | Map of the five subarea zones with address lookup: commissioner, Clean Team coverage, nearby 311 reports, rotation, and what the plan calls for |
-| Tell 311 | Online, app, call and text, plus the latest live cleanup report in ANC 1A |
-| Who does what | Agencies and partners named in the plan |
-| Pitch in | Join, host, adopt, be a block captain, and a link to sign up |
-| The plan | Background, four program targets, and PDFs |
+| Hero | Mission, four photo/illustration tiles, and a **"What's happening on my block?"** address check that jumps to the map |
+| Ticker | Live counts from District data |
+| Project at a glance | Current phase and description, key facts (authority, lead, coverage, targets, reporting, contact), dated **project updates**, and a five-phase **lifecycle tracker** (Complete / In progress / Up next / Upcoming / Ongoing) |
+| Three ways in | Report it · Show up · Take a block |
+| Partners | "Working in coordination with" band, plus the agencies and partners named in the plan, including the Office of the Clean City |
+| Report / Pledge / Host | 311 options with the latest live report, the **Block Pledge**, and a five-step **host-a-cleanup** guide with posted cleanups |
+| Live progress | Plain-language summary, requests closed by type, neighbor stewardship, and the plan's nine measures, filterable by subarea or SMD |
+| Your block | A **rotation board** (status, rotation and next date per subarea) and the subarea map with address lookup |
+| Toolkit | Printable flyer, plan and committee report PDFs, Helping Hand supplies, Adopt-A-Block, cleanup log |
+| FAQ | Common questions, kept in `data.js` |
+
+`flyer.html` is a one-page, letter-size flyer with QR codes for the sign-up form and the site. If the site's address changes from `https://athomas-davis.github.io/clean-up-the-heights/`, regenerate `assets/img/qr-signup.svg` and `assets/img/qr-site.svg`.
 
 ## Volunteer sign-up (`signup.html`)
 
 The form collects name, email, mobile phone, language, group, **SMD**, **preferred cleanup zone** (Subarea A–E or anywhere), **cleanup and beautification interests**, availability and notes, plus consent to be contacted.
 
 - An address lookup (DC Master Address Repository) fills in the SMD and highlights that district's subareas. Only the **block** is saved, not the full address.
-- Links from the map prefill the form, e.g. `signup.html?zone=B&smd=1A06`.
+- Links from the map prefill the form, e.g. `signup.html?zone=B&smd=1A06`. `signup.html?pledge=1` pre-checks the **Block Pledge** (and the block captain interest).
 - Without an intake URL, the form opens a pre-filled email to `contactEmail` and copies the SMD commissioner.
 
 ### Sign-up alerts (Google Apps Script)
@@ -30,7 +34,7 @@ The form collects name, email, mobile phone, language, group, **SMD**, **preferr
 `apps-script/Code.gs` turns a Google Sheet into the volunteer list and alert system. For each sign-up it:
 
 1. adds a row to the **Signups** tab and flags returning volunteers;
-2. **emails an instant alert** to `ALERT_TO`, copying the volunteer's commissioner (`<SMD>@anc.dc.gov`) and any zone lead in `ZONE_LEADS`. Replying goes straight to the volunteer;
+2. **emails an instant alert** to `ALERT_TO` (subject starts with `[Block Pledge]` when the volunteer took it), copying the volunteer's commissioner (`<SMD>@anc.dc.gov`) and any zone lead in `ZONE_LEADS`. Replying goes straight to the volunteer;
 3. optionally posts to a **Google Chat or Slack** channel (`CHAT_WEBHOOK`);
 4. optionally emails the volunteer a **confirmation** (`SEND_CONFIRMATION`).
 
@@ -65,10 +69,13 @@ There is no server and no build step.
 | To change… | Edit |
 |---|---|
 | Dashboard link, contact email, sign-up endpoint | `assets/js/config.js` |
-| Quarterly indicator values, subarea rotation schedule, public cleanups | `assets/js/progress.js` |
+| **Current project phase** (`currentPhase`), **project updates**, quarterly indicator values, the rotation board (`schedule`: status, rotation, next date), public cleanups | `assets/js/progress.js` |
+| Phase descriptions, toolkit links, FAQ | `assets/js/data.js` (`PHASES`, `TOOLKIT`, `FAQ`) |
 | Plan text, subareas, partners, roster | `assets/js/data.js` |
 
-`progress.js` includes commented examples for each entry. Past cleanups hide automatically.
+`progress.js` includes commented examples for each entry. Past cleanups hide automatically. On the rotation board, a status containing "Pilot" shows coral, "Active" or "Rotation" shows gold, and anything else shows as planning.
+
+If the Sheet was set up before the Block Pledge was added, type `Block Pledge` into the first empty header cell (column S) of the Signups tab.
 
 ## Deploy on GitHub Pages
 

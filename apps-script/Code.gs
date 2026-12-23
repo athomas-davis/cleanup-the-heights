@@ -39,7 +39,7 @@ const ROSTER = {
   '1A09': 'Daniella Kelley', '1A10': 'Billy Easley II'
 };
 const HEADERS = ['Received', 'First name', 'Last name', 'Email', 'Phone', 'Language', 'Group', 'Group details', 'Block',
-  'SMD', 'Zone', 'Interests', 'Availability', 'Notes', 'Consent', 'Returning?', 'Source', 'Alert sent to'];
+  'SMD', 'Zone', 'Interests', 'Availability', 'Notes', 'Consent', 'Returning?', 'Source', 'Alert sent to', 'Block Pledge'];
 
 // ---------- web app ----------
 function doPost(e) {
@@ -53,7 +53,7 @@ function doPost(e) {
       phone: clean_(d.phone, 30), language: clean_(d.language, 40), group: clean_(d.group, 60), groupSize: clean_(d.groupSize, 160),
       block: clean_(d.block, 120), smd: clean_(d.smd, 10).toUpperCase(), zone: clean_(d.zone, 12),
       interests: list_(d.interests), availability: list_(d.availability), notes: clean_(d.notes, 2000),
-      consent: d.consent === true, source: clean_(d.source, 80)
+      consent: d.consent === true, source: clean_(d.source, 80), pledge: d.pledge === true
     };
     if (!v.first || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email) || !v.consent) return out_({ ok: false, error: 'missing required fields' });
 
@@ -62,7 +62,7 @@ function doPost(e) {
     const recipients = alertRecipients_(v);
     sh.appendRow([new Date(), v.first, v.last, v.email, v.phone, v.language, v.group, v.groupSize, v.block, v.smd,
       v.zone + (ZONES[v.zone] ? ' — ' + ZONES[v.zone] : ''), v.interests.join('; '), v.availability.join('; '), v.notes,
-      'Yes', returning ? 'Yes' : '', v.source, recipients.to + (recipients.cc ? ' (cc ' + recipients.cc + ')' : '')]);
+      'Yes', returning ? 'Yes' : '', v.source, recipients.to + (recipients.cc ? ' (cc ' + recipients.cc + ')' : ''), v.pledge ? 'Yes' : '']);
 
     sendAlert_(v, returning, recipients);
     postChat_(v, returning);
@@ -89,16 +89,16 @@ function alertRecipients_(v) {
 
 function sendAlert_(v, returning, r) {
   const zone = ZONES[v.zone] ? 'Subarea ' + v.zone + ' · ' + ZONES[v.zone] : v.zone;
-  const subject = (returning ? 'Returning volunteer: ' : 'New volunteer: ') + v.first + ' ' + v.last + ' — ' + (v.smd || 'SMD ?') + ', ' + (v.zone === 'Anywhere' ? 'any zone' : 'Subarea ' + v.zone);
+  const subject = (v.pledge ? '[Block Pledge] ' : '') + (returning ? 'Returning volunteer: ' : 'New volunteer: ') + v.first + ' ' + v.last + ' — ' + (v.smd || 'SMD ?') + ', ' + (v.zone === 'Anywhere' ? 'any zone' : 'Subarea ' + v.zone);
   const rows = [
     ['Name', v.first + ' ' + v.last], ['Email', v.email], ['Phone', v.phone], ['Language', v.language],
     ['District', v.smd + (ROSTER[v.smd] ? ' (Commissioner ' + ROSTER[v.smd] + ')' : '')], ['Block', v.block || '—'],
-    ['Preferred zone', zone], ['Interests', v.interests.join(', ') || '—'], ['Availability', v.availability.join(', ') || '—'],
+    ['Preferred zone', zone], ['Block Pledge', v.pledge ? 'Yes — will care for ' + (v.block || 'their block') + ' once a week for six months' : 'No'], ['Interests', v.interests.join(', ') || '—'], ['Availability', v.availability.join(', ') || '—'],
     ['Group', v.group ? v.group + (v.groupSize ? ' — ' + v.groupSize : '') : 'Individual'], ['Notes', v.notes || '—']
   ];
-  const html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1c1917">' +
+  const html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#091f2f">' +
     '<p style="font-size:16px"><b>' + h_(v.first) + '</b> just signed up to volunteer with Clean Up the Heights' + (returning ? ' (they’ve signed up before)' : '') + '.</p>' +
-    '<table cellpadding="6" style="border-collapse:collapse">' + rows.map(x => '<tr><td style="color:#78716c;border-bottom:1px solid #e7e1d8"><b>' + h_(x[0]) + '</b></td><td style="border-bottom:1px solid #e7e1d8">' + h_(x[1]) + '</td></tr>').join('') + '</table>' +
+    '<table cellpadding="6" style="border-collapse:collapse">' + rows.map(x => '<tr><td style="color:#586b7d;border-bottom:1px solid #dfe5eb"><b>' + h_(x[0]) + '</b></td><td style="border-bottom:1px solid #dfe5eb">' + h_(x[1]) + '</td></tr>').join('') + '</table>' +
     '<p>Reply to this email to reach ' + h_(v.first) + ' directly. All sign-ups: <a href="' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '">volunteer sheet</a>.</p></div>';
   const opts = { htmlBody: html, name: SETTINGS.FROM_NAME, replyTo: v.email };
   if (r.cc) opts.cc = r.cc;
@@ -108,7 +108,7 @@ function sendAlert_(v, returning, r) {
 function postChat_(v, returning) {
   if (!SETTINGS.CHAT_WEBHOOK) return;
   const text = (returning ? '🔁 Returning volunteer: ' : '🌱 New volunteer: ') + v.first + ' ' + v.last.charAt(0) + '. — ' +
-    (v.smd || 'SMD ?') + ', ' + (ZONES[v.zone] ? 'Subarea ' + v.zone : v.zone) + (v.interests.length ? ' · ' + v.interests.slice(0, 4).join(', ') : '');
+    (v.smd || 'SMD ?') + ', ' + (ZONES[v.zone] ? 'Subarea ' + v.zone : v.zone) + (v.interests.length ? ' · ' + v.interests.slice(0, 4).join(', ') : '') + (v.pledge ? ' · 📌 took the Block Pledge' : '');
   try {
     UrlFetchApp.fetch(SETTINGS.CHAT_WEBHOOK, { method: 'post', contentType: 'application/json', payload: JSON.stringify({ text }), muteHttpExceptions: true });
   } catch (e) { console.warn('chat webhook', e); }
@@ -118,6 +118,7 @@ function sendConfirmation_(v) {
   const zone = ZONES[v.zone] ? 'Subarea ' + v.zone + ' (' + ZONES[v.zone] + ')' : 'wherever volunteers are needed';
   const com = ROSTER[v.smd] ? ' Commissioner ' + ROSTER[v.smd] + ' (SMD ' + v.smd + ') has been copied and may reach out too.' : '';
   const body = 'Hi ' + v.first + ',\n\nThanks for signing up to volunteer with Clean Up the Heights! We’ll be in touch about cleanups in ' + zone + '.' + com +
+    (v.pledge ? '\n\nThanks for taking the Block Pledge — once a week, for six months, your block gets a little care: sweep or bag litter, clear the tree box, and report to 311 anything bigger than you can handle. At six months you can renew, or make it official through DPW’s Adopt-A-Block program.' : '') +
     '\n\nIn the meantime, you can see what’s planned for your block at ' + SETTINGS.SITE_URL + '#block, and report anything you spot to 311 (311.dc.gov, the DC311 app, or call 311).' +
     '\n\nSee you out there,\nANC 1A · Permanent Special Committee on Public Life and Neighborhood Planning\n\nYou’re receiving this because you signed up at ' + SETTINGS.SITE_URL + 'signup.html. Reply to unsubscribe.';
   MailApp.sendEmail(v.email, 'You’re on the list — Clean Up the Heights', body, { name: SETTINGS.FROM_NAME, replyTo: SETTINGS.ALERT_TO.split(',')[0] });
@@ -151,7 +152,7 @@ function sheet_() {
     sh = ss.insertSheet(SETTINGS.SHEET_NAME);
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#e4efe6');
+    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#daedfe');
   }
   return sh;
 }

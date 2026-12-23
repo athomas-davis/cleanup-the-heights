@@ -7,6 +7,21 @@
  * cleanups) come from Open Data DC and need no entry here.
  */
 window.COHI_PROGRESS = {
+  // Where the project stands: the number of the current phase in D.PHASES
+  // (1 Plan adopted · 2 Baseline · 3 Pilot zone · 4 Neighborhood-wide · 5 Report & adjust).
+  currentPhase: 2,
+
+  // Project updates, newest first. Shown in "Project at a glance".
+  // { date: 'YYYY-MM-DD', title: '…', body: '…', link: 'optional URL' }
+  updates: [
+    { date: '2026-07-15', title: 'Commission adopts the plan',
+      body: 'ANC 1A adopted Resolution R26-0037 and the Columbia Heights Neighborhood Cleanup Plan, directing SCPL to start with a pilot zone and report quarterly.',
+      link: 'docs/R26-0037-Resolution-and-Cleanup-Plan.pdf' },
+    { date: '2026-06-24', title: 'Committee recommends adoption, 5–0',
+      body: 'SCPL reported R26-0037 favorably with amendments adding pilot zones, waste-storage education for buildings, and organizing across district lines.',
+      link: 'docs/R26-0037-SCPL-Committee-Report.pdf' }
+  ],
+
   // Date of the latest quarterly report to the Commission, e.g. '2027-01-14'.
   lastReport: null,
 

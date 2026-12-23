@@ -11,7 +11,7 @@
   // dashboard does. Colors are a validated categorical set (CVD-safe, ≥3:1).
   D.SUBAREAS = [
     {
-      id: 'A', color: '#e11d48',
+      id: 'A', color: '#d9372c',
       name: 'Central 14th Street Commercial Corridor',
       short: '14th Street Corridor',
       smds: ['1A03', '1A04', '1A05', '1A06', '1A09', '1A10'],
@@ -28,7 +28,7 @@
       adopt: 'Irving Street / Park Road (DC USA complex)'
     },
     {
-      id: 'B', color: '#0284c7',
+      id: 'B', color: '#2176d2',
       name: 'Civic Plaza Zone',
       short: 'Civic Plaza',
       smds: ['1A06'],
@@ -43,7 +43,7 @@
       adopt: 'Kenyon Street NW (1300–1400 and 1100–1200 blocks); Park Road NW (1200–1300 blocks)'
     },
     {
-      id: 'C', color: '#d97706',
+      id: 'C', color: '#d98100',
       name: 'Girard Street Park & South Columbia Heights',
       short: 'Girard St & South',
       smds: ['1A01', '1A08', '1A09', '1A10'],
@@ -74,7 +74,7 @@
       adopt: 'To be identified'
     },
     {
-      id: 'E', color: '#7c3aed',
+      id: 'E', color: '#a33c99',
       name: 'Sherman Avenue & 16th Street',
       short: 'Sherman Ave & 16th St',
       smds: ['1A04', '1A06', '1A08', '1A09', '1A10'],
@@ -251,6 +251,54 @@
     resolution: 'docs/R26-0037-Resolution-and-Cleanup-Plan.pdf',
     report: 'docs/R26-0037-SCPL-Committee-Report.pdf'
   };
+
+
+  // Project lifecycle (R26-0037 BE IT ORDERED; Plan §VII; SCPL Report §VII).
+  // Which phase is current is set in progress.js (currentPhase).
+  D.PHASES = [
+    { n: 1, t: 'Plan adopted', when: 'July 15, 2026', icon: 'flag',
+      d: 'ANC 1A adopted the Columbia Heights Neighborhood Cleanup Plan in Resolution R26-0037, three weeks after SCPL reported it favorably.' },
+    { n: 2, t: 'Baseline & agency coordination', when: 'Within 60 days of adoption', icon: 'search',
+      d: 'Document conditions in each subarea with photos, 311 data, field observation and resident surveys. Receive the Office of the Clean City / DPW briefing and set agency contacts and service expectations.' },
+    { n: 3, t: 'Pilot zone', when: 'Set by SCPL with district commissioners', icon: 'pin',
+      d: 'Prove the model in one or more pilot zones, preferably within a single district. The pilot produces how-to guides for block cleanups, Adopt-A-Block enrollment and block contact lists.' },
+    { n: 4, t: 'Neighborhood-wide rotation', when: 'After the pilot', icon: 'map',
+      d: 'Scale to all five subareas on a rotating maintenance schedule, with block captains, Adopt-A-Block partners and business sponsors on every zone.' },
+    { n: 5, t: 'Report & adjust', when: 'Every quarter', icon: 'loop', ongoing: true,
+      d: 'SCPL tracks the plan’s measures, reports to the Commission each quarter and recommends adjustments. This site shows the live numbers in between.' }
+  ];
+
+  // Toolkit & downloads.
+  D.TOOLKIT = [
+    { t: 'Printable flyer', d: 'One page for your lobby, laundry room or block club, with QR codes to sign up and report.', kind: 'Print', icon: 'print', href: 'flyer.html', tone: 't-coral' },
+    { t: 'The plan & resolution', d: 'R26-0037 and the Columbia Heights Neighborhood Cleanup Plan, as adopted July 15, 2026.', kind: 'PDF', icon: 'doc', key: 'resolution', tone: 't-sun' },
+    { t: 'Committee report', d: 'SCPL’s report and recommendations on R26-0037, with the implementation steps.', kind: 'PDF', icon: 'doc', key: 'report', tone: 't-sun' },
+    { t: 'Free cleanup supplies', d: 'Bags, gloves, brooms and a post-cleanup trash pickup through DPW’s Helping Hand program.', kind: 'DPW', icon: 'bag', key: 'helpingHand', tone: 't-sky' },
+    { t: 'Adopt-A-Block', d: 'See which blocks are adopted and sign up your group for a stretch of your own.', kind: 'DPW', icon: 'block', key: 'adoptABlock', tone: 't-leaf' },
+    { t: 'Log a finished cleanup', d: 'Tell the Office of the Clean City what you did so it counts toward your subarea.', kind: 'Form', icon: 'check', key: 'cleanupLog', tone: 't-violet' }
+  ];
+
+  // Frequently asked questions.
+  D.FAQ = [
+    { q: 'What is Clean Up the Heights?',
+      a: 'It’s the public face of the Columbia Heights Neighborhood Cleanup Plan, which ANC 1A adopted in Resolution R26-0037 on July 15, 2026. The plan splits the neighborhood into five subareas, each with its own focus, partners and maintenance rotation, and measures progress in public.' },
+    { q: 'Does this replace District services?',
+      a: 'No. Volunteer work supplements District service delivery and never replaces it. The plan pairs neighbor effort with agency follow-through: rapid response to dumping and graffiti, tree planting, and accountable agency contacts.' },
+    { q: 'Which subarea am I in?',
+      a: 'Type your address into the block check at the top of the page or on the map. You’ll see your subarea, your commissioner, whether the Ward 1 Clean Team covers your block, and what’s been reported nearby.' },
+    { q: 'How do I get supplies for a cleanup?',
+      a: 'Request them through 311 under DPW’s Helping Hand program, five to seven days ahead. You get bags, gloves and brooms, plus a dedicated trash pickup afterward. The program’s details are being confirmed with DPW after the Office of the Clean City moved into the department.' },
+    { q: 'What is the Block Pledge?',
+      a: 'A light first step toward being a block captain: once a week for six months, you give your block some care and report to 311 anything bigger. At six months you can renew, or make it official through DPW’s Adopt-A-Block program.' },
+    { q: 'Does the Ward 1 Clean Team cover my block?',
+      a: 'The Clean Team works 14th Street NW from Columbia Road to Spring Road. It doesn’t work south of Columbia Road or off that corridor, which is where much of the plan’s volunteer focus goes.' },
+    { q: 'How will we know if it’s working?',
+      a: 'The plan sets nine measures, from adopted blocks and tree boxes to 311 volume against a baseline. SCPL reports on them to the Commission every quarter, and the live numbers on this site update every time the page loads.' },
+    { q: 'I run a business or manage a building. How can I help?',
+      a: 'Sponsor a block, adopt the frontage and tree boxes outside your door, or help with waste-storage education for residents. That matters most in multifamily buildings, where it also helps keep rats down. Sign up and choose “Business sponsorship” or “Building waste education.”' },
+    { q: 'What happens to my sign-up information?',
+      a: 'It goes to the committee and your district commissioner so they can match you with cleanups. Only the block is saved, never your full address, and it isn’t shared beyond ANC 1A.' }
+  ];
 
   window.COHI_DATA = D;
 })();

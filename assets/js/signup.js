@@ -17,7 +17,7 @@
 
   $('#zones').innerHTML = D.SUBAREAS.map(s =>
     '<label class="zone" style="--z:' + s.color + '"><input type="radio" name="zone" value="' + s.id + '" required><span class="zone-in"><i>' + s.id + '</i><b>' + esc(s.name) + '</b><small>' + esc(s.focus) + '</small></span></label>').join('') +
-    '<label class="zone" style="--z:#66756f"><input type="radio" name="zone" value="Anywhere"><span class="zone-in"><i>FLEXIBLE</i><b>Anywhere it’s needed</b><small>Match me wherever volunteers are short.</small></span></label>';
+    '<label class="zone" style="--z:#5f7385"><input type="radio" name="zone" value="Anywhere"><span class="zone-in"><i>FLEXIBLE</i><b>Anywhere it’s needed</b><small>Match me wherever volunteers are short.</small></span></label>';
 
   $('#interests').innerHTML = D.INTERESTS.map(x =>
     '<label class="ichip"><input type="checkbox" name="interests" value="' + esc(x.v) + '"><span>' + I(x.icon) + esc(x.v) + '</span></label>').join('');
@@ -43,6 +43,7 @@
   if (D.ROSTER[params.get('smd')]) { smdSel.value = params.get('smd'); onSmd(); }
   const pz = params.get('zone');
   if (pz) { const r = $('input[name="zone"][value="' + pz + '"]'); if (r) r.checked = true; }
+  if (params.get('pledge') === '1') { $('#pledge').checked = true; const cap = $('input[name="interests"][value="Being a block captain"]'); if (cap) cap.checked = true; }
 
   // ---- address lookup (DC Master Address Repository) — only block + SMD are kept ----
   const ABBR = { ST: 'STREET', STR: 'STREET', AVE: 'AVENUE', AV: 'AVENUE', RD: 'ROAD', PL: 'PLACE', DR: 'DRIVE', CT: 'COURT', TER: 'TERRACE', LN: 'LANE', CIR: 'CIRCLE', SQ: 'SQUARE' };
@@ -104,8 +105,8 @@
       language: fd.get('language') || 'English', group: fd.get('group') || '', groupSize: (fd.get('groupSize') || '').trim(),
       block, smd: fd.get('smd') || '', zone: fd.get('zone') || '',
       interests: fd.getAll('interests'), availability: fd.getAll('availability'),
-      notes: (fd.get('notes') || '').trim(), consent: !!fd.get('consent'),
-      source: 'Clean Up the Heights sign-up' + (params.get('zone') ? ' (from map)' : ''), submitted: new Date().toISOString()
+      notes: (fd.get('notes') || '').trim(), consent: !!fd.get('consent'), pledge: !!fd.get('pledge'),
+      source: 'Clean Up the Heights sign-up' + (params.get('zone') ? ' (from map)' : params.get('pledge') === '1' ? ' (Block Pledge)' : ''), submitted: new Date().toISOString()
     };
     const miss = [];
     if (!rec.firstName || !rec.lastName) miss.push('your name');
@@ -134,7 +135,7 @@
     const body = ['New Clean Up the Heights volunteer', '',
       'Name: ' + rec.firstName + ' ' + rec.lastName, 'Email: ' + rec.email, 'Phone: ' + rec.phone, 'Language: ' + rec.language,
       'Block: ' + (rec.block || '—'), 'SMD: ' + rec.smd, 'Preferred zone: ' + (zone ? 'Subarea ' + zone.id + ' — ' + zone.name : rec.zone),
-      'Interests: ' + (rec.interests.join('; ') || '—'), 'Availability: ' + (rec.availability.join('; ') || '—'),
+      'Block Pledge: ' + (rec.pledge ? 'Yes' : 'No'), 'Interests: ' + (rec.interests.join('; ') || '—'), 'Availability: ' + (rec.availability.join('; ') || '—'),
       rec.group ? 'Group: ' + rec.group + (rec.groupSize ? ' — ' + rec.groupSize : '') : '', '', rec.notes].filter(x => x !== '').join('\n');
     const cc = D.ROSTER[rec.smd] ? '&cc=' + rec.smd + '@anc.dc.gov' : '';
     window.location.href = 'mailto:' + C.contactEmail + '?subject=' + encodeURIComponent('Volunteer sign-up: ' + rec.firstName + ' ' + rec.lastName + ' (' + rec.smd + ')') + cc + '&body=' + encodeURIComponent(body);
@@ -148,7 +149,8 @@
     $('#doneName').textContent = rec.firstName;
     $('#doneText').innerHTML = (sent ? 'Your sign-up is in.' : 'Your email app should have opened with your sign-up — just hit send.') + ' ' +
       (zone ? 'You’ll be matched with cleanups in <b>Subarea ' + zone.id + ', ' + esc(zone.name) + '</b>' : 'You’ll be matched wherever volunteers are needed') +
-      (com ? ', and Commissioner ' + esc(com.name) + ' (SMD ' + esc(rec.smd) + ') will be in touch.' : '.');
+      (com ? ', and Commissioner ' + esc(com.name) + ' (SMD ' + esc(rec.smd) + ') will be in touch.' : '.') +
+      (rec.pledge ? ' Thanks for taking the Block Pledge — your block just got a steward.' : '');
     form.hidden = true;
     const d = $('#done'); d.hidden = false; d.focus();
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable flyer · Clean Up the Heights</title>
+  <meta name="description" content="A one-page Clean Up the Heights flyer to print and post in Columbia Heights.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <style>
+    @font-face { font-family: 'Archivo'; font-weight: 100 900; font-display: swap; src: url('assets/fonts/archivo-latin.woff2') format('woff2'); }
+    :root { --ink: #091f2f; --coral: #fb4d42; --sun: #f3c613; --plum: #0f4d90; --mute: #586b7d; --head: 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e4e9ee; font-family: var(--head); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .bar { max-width: 8.5in; margin: 20px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 4px; font-size: 14px; }
+    .bar a { color: var(--ink); font-weight: 700; }
+    .bar button { border: 0; cursor: pointer; background: var(--ink); color: #fff; font: 800 14px var(--head); padding: 11px 18px; border-radius: 999px; }
+    .page { width: 8.5in; height: 11in; margin: 14px auto 40px; background: #fff; box-shadow: 0 20px 50px -25px rgba(0,0,0,.45); display: flex; flex-direction: column; overflow: hidden; }
+    .top { background: var(--ink); color: #fff; padding: .55in .6in .5in; position: relative; overflow: hidden; }
+    .top::after { content: ''; position: absolute; right: -1.2in; top: -1.2in; width: 3.6in; height: 3.6in; border-radius: 50%; background: radial-gradient(closest-side, rgba(251,77,66,.6), transparent); }
+    .kick { font-weight: 800; font-size: 11pt; letter-spacing: .16em; text-transform: uppercase; color: var(--sun); position: relative; }
+    h1 { position: relative; margin: .14in 0 0; font-size: 72pt; line-height: .84; font-weight: 900; letter-spacing: -.055em; text-transform: uppercase; }
+    h1 span { display: block; color: var(--sun); }
+    .lede { position: relative; margin: .22in 0 0; font: 500 13.5pt/1.45 var(--head); color: #c9d6e2; max-width: 5.6in; }
+    .ways { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .w { padding: .32in .3in .34in; }
+    .w b { display: block; font-size: 10pt; letter-spacing: .14em; opacity: .8; }
+    .w h2 { margin: .06in 0 0; font-size: 25pt; line-height: .95; font-weight: 900; letter-spacing: -.045em; text-transform: uppercase; }
+    .w p { margin: .1in 0 0; font: 500 10.5pt/1.45 var(--head); }
+    .w1 { background: var(--coral); color: #fff; } .w2 { background: var(--sun); } .w3 { background: var(--plum); color: #fff; }
+    .mid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: .3in; padding: .36in .6in .2in; }
+    .qr { display: flex; gap: .2in; align-items: center; }
+    .qr img { width: 1.45in; height: 1.45in; padding: .08in; border: 3px solid var(--ink); border-radius: .14in; }
+    .qr h3 { margin: 0; font-size: 17pt; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+    .qr p { margin: .06in 0 0; font: 500 10pt/1.4 var(--head); color: var(--mute); }
+    .qr code { font: 700 9pt var(--head); color: var(--ink); word-break: break-all; }
+    .r311 { grid-column: 1 / -1; display: flex; align-items: center; gap: .25in; border-top: 2px solid var(--ink); padding-top: .22in; }
+    .r311 strong { font-size: 38pt; font-weight: 900; letter-spacing: -.05em; line-height: 1; }
+    .r311 p { margin: 0; font: 500 11pt/1.45 var(--head); }
+    .r311 p b { font-weight: 800; }
+    .foot { display: flex; align-items: center; gap: .18in; padding: .2in .6in .3in; border-top: 1px solid #dfe5eb; font: 500 9pt/1.4 var(--head); color: var(--mute); }
+    .foot img { width: .5in; height: .5in; }
+    .wm { margin-left: auto; text-align: right; font-weight: 900; letter-spacing: -.07em; line-height: .78; font-size: 18pt; color: var(--ink); }
+    .wm span { display: block; padding-left: .5em; }
+    @page { size: letter; margin: 0; }
+    @media print { body { background: #fff; } .bar { display: none; } .page { margin: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="bar"><a href="index.html">← Back to Clean Up the Heights</a><button type="button" onclick="window.print()">Print this flyer</button></div>
+  <main class="page">
+    <section class="top">
+      <p class="kick">Columbia Heights · ANC 1A</p>
+      <h1>Clean up<span>the Heights.</span></h1>
+      <p class="lede">Clean sidewalks, cared-for tree boxes and public spaces we’re proud of, on every block. Neighbors, the Commission and District agencies are working one plan together, and you can join in.</p>
+    </section>
+    <section class="ways">
+      <div class="w w1"><b>01</b><h2>Report it</h2><p>Dumping, graffiti, a full litter can: every 311 request counts.</p></div>
+      <div class="w w2"><b>02</b><h2>Show up</h2><p>Join a cleanup or host one. Supplies are free through DPW.</p></div>
+      <div class="w w3"><b>03</b><h2>Take a block</h2><p>Care for your block once a week for six months: the Block Pledge.</p></div>
+    </section>
+    <section class="mid">
+      <div class="qr"><img src="assets/img/qr-signup.svg" alt="QR code for the volunteer sign-up"><div><h3>Sign up to volunteer</h3><p>Pick your zone and interests, or take the Block Pledge.</p></div></div>
+      <div class="qr"><img src="assets/img/qr-site.svg" alt="QR code for the Clean Up the Heights website"><div><h3>See what’s planned on your block</h3><p>Live progress, the map and the rotation board.</p></div></div>
+      <div class="r311"><strong>311</strong><p><b>Spotted a problem?</b> Call 311, text 32311, use the DC311 app or go to 311.dc.gov.<br>For emergencies, call 911.</p></div>
+    </section>
+    <footer class="foot">
+      <img src="assets/img/anc1a-logo-240.png" alt="ANC 1A">
+      <p>A program of Advisory Neighborhood Commission 1A under Resolution R26-0037,<br>the Columbia Heights Neighborhood Cleanup Plan.</p>
+      <p class="wm">clean up<span>the heights</span></p>
+    </footer>
+  </main>
+</body>
+</html>

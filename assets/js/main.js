@@ -11,7 +11,7 @@
   const hrefs = {
     '.js-dashboard': C.dashboardUrl, '.js-311-portal': D.LINKS.portal311, '.js-311-app': D.LINKS.app311,
     '.js-311-about': D.LINKS.about311, '.js-adopt': D.LINKS.adoptABlock, '.js-helping': D.LINKS.helpingHand,
-    '.js-resolution': D.LINKS.resolution, '.js-report': D.LINKS.report, '.js-anc': C.commissionUrl,
+    '.js-resolution': D.LINKS.resolution, '.js-report': D.LINKS.report, '.js-anc': C.commissionUrl, '.js-cleanuplog': D.LINKS.cleanupLog,
     '.js-contact': 'mailto:' + C.contactEmail + '?subject=' + encodeURIComponent('Clean Up the Heights')
   };
   Object.keys(hrefs).forEach(sel => $$(sel).forEach(a => { a.href = hrefs[sel]; }));
@@ -96,6 +96,77 @@
         }).join('')
       : '<li>Nothing posted right now — sign up and you’ll hear about the next one.</li>';
   }
+
+  // ---------------------------------------------------------- project at a glance
+  const fmtD = (iso) => { const d = new Date(iso + 'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); };
+  const cur = Math.min(Math.max(+P.currentPhase || 1, 1), D.PHASES.length);
+  const stateOf = (ph) => ph.ongoing ? (cur >= 2 ? 'ongoing' : 'upcoming') : ph.n < cur ? 'done' : ph.n === cur ? 'now' : ph.n === cur + 1 ? 'next' : 'upcoming';
+  const stateLabel = { done: 'Complete', now: 'In progress', next: 'Up next', upcoming: 'Upcoming', ongoing: 'Ongoing' };
+  const nowPh = D.PHASES.find(p => p.n === cur), nextPh = D.PHASES.find(p => !p.ongoing && p.n === cur + 1);
+  if ($('#gsN')) {
+    $('#gsN').textContent = cur;
+    if ($('#contactLink')) $('#contactLink').textContent = C.contactEmail;
+    $('#gsT').textContent = nowPh.t;
+    $('#gsD').textContent = nowPh.d;
+    $('#gsNext').textContent = nextPh ? nextPh.t + ' · ' + nextPh.when : 'Quarterly reporting';
+    if (P.lastReport) $('#gsPill').insertAdjacentHTML('afterend', '<p class="gs-rep">Last quarterly report: ' + esc(fmtD(P.lastReport)) + '</p>');
+  }
+  const ph = $('#phases');
+  if (ph) {
+    ph.style.setProperty('--fill', Math.max(0, (cur - 1) / (D.PHASES.length - 1)) * 100 + '%');
+    ph.innerHTML = D.PHASES.map(p => {
+      const st = stateOf(p);
+      return '<li class="ph ph-' + st + '"><span class="ph-dot">' + (st === 'done' ? I('check') : I(p.icon)) + '</span>' +
+        '<p class="ph-st">' + esc(stateLabel[st]) + '</p><h3><span>' + p.n + '</span>' + esc(p.t) + '</h3><p class="ph-when">' + esc(p.when) + '</p><p class="ph-d">' + esc(p.d) + '</p></li>';
+    }).join('');
+  }
+  const up = $('#updates');
+  if (up) up.innerHTML = (P.updates || []).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map(u =>
+    '<li><time datetime="' + esc(u.date) + '">' + esc(fmtD(u.date)) + '</time><b>' + (u.link ? '<a href="' + esc(u.link) + '" target="_blank" rel="noopener">' + esc(u.title) + '</a>' : esc(u.title)) + '</b><p>' + esc(u.body) + '</p></li>').join('') || '<li><p>Updates will post here.</p></li>';
+
+  // ---------------------------------------------------------- rotation board
+  const br = $('#boardRows');
+  if (br) {
+    const sch = P.schedule || {};
+    const chip = (st) => { const k = String(st || 'Planning').toLowerCase(); return k.indexOf('pilot') > -1 ? 'st-pilot' : k.indexOf('active') > -1 || k.indexOf('rotation') > -1 ? 'st-active' : k.indexOf('pause') > -1 ? 'st-pause' : 'st-plan'; };
+    br.innerHTML = D.SUBAREAS.map(z => {
+      const x = sch[z.id] || {};
+      const nx = x.next ? new Date(x.next + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'TBD';
+      return '<button type="button" class="board-row" role="row" data-sub="' + z.id + '" style="--z:' + z.color + '">' +
+        '<span role="cell" class="bz"><i>' + z.id + '</i></span>' +
+        '<span role="cell" class="bn"><b>' + esc(z.short || z.name) + '</b><small>' + esc(z.focus) + '</small></span>' +
+        '<span role="cell" class="bd" data-k="Districts">' + z.smds.map(m => m.replace('1A', '')).join(' · ') + '</span>' +
+        '<span role="cell" class="bs" data-k="Status"><em class="' + chip(x.status) + '">' + esc(x.status || 'Planning') + '</em></span>' +
+        '<span role="cell" class="br" data-k="Rotation">' + esc(x.rotation || 'To be set') + '</span>' +
+        '<span role="cell" class="bx" data-k="Next"><span class="flap">' + esc(nx).split('').map(c => '<span>' + (c === ' ' ? '&nbsp;' : c) + '</span>').join('') + '</span></span></button>';
+    }).join('');
+    if (P.lastReport) $('#boardUpd').textContent = 'Updated with the ' + fmtD(P.lastReport) + ' quarterly report';
+    br.addEventListener('click', e => {
+      const b = e.target.closest('.board-row'); if (!b) return;
+      if (window.COHI_SELECT) window.COHI_SELECT(b.dataset.sub);
+      const m = $('.map-stage'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  // ---------------------------------------------------------- toolkit & FAQ
+  const kit = $('#kit');
+  if (kit) kit.innerHTML = D.TOOLKIT.map(k => {
+    const href = k.href || D.LINKS[k.key] || '#', ext = /^https?:/.test(href) || /\.pdf$/.test(href);
+    return '<a class="kit-card" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><span class="kit-ico ' + k.tone + '">' + I(k.icon) + '</span>' +
+      '<span class="kit-kind">' + esc(k.kind) + '</span><h3>' + esc(k.t) + '</h3><p>' + esc(k.d) + '</p><span class="kit-go">' + (k.kind === 'PDF' ? 'Download' : k.kind === 'Print' ? 'Open & print' : 'Open') + I(k.kind === 'PDF' ? 'download' : 'arrow') + '</span></a>';
+  }).join('');
+  const fq = $('#faqList');
+  if (fq) fq.innerHTML = D.FAQ.map((f, i) => '<details class="qa"' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(f.q) + '</span><i class="qa-x" aria-hidden="true"></i></summary><p>' + esc(f.a) + '</p></details>').join('');
+
+  // ---------------------------------------------------------- hero block check
+  const bc = $('#blockCheck');
+  if (bc) bc.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#bcAddr').value.trim();
+    const m = $('#block'); if (m) m.scrollIntoView({ behavior: 'smooth' });
+    if (v.length >= 3 && window.COHI_LOOKUP) setTimeout(() => window.COHI_LOOKUP(v), 450);
+    else setTimeout(() => { const a = $('#addr'); if (a) a.focus({ preventScroll: true }); }, 600);
+  });
 
   window.paintIcons();
 })();

@@ -361,7 +361,7 @@
   function drawSmds() {
     smdLayer.clearLayers();
     S.smds.forEach(s => {
-      L.geoJSON(s.feature, { style: { color: '#475569', weight: 1, dashArray: '3 4', fill: true, fillColor: '#0f172a', fillOpacity: 0.03 }, interactive: false }).addTo(smdLayer);
+      L.geoJSON(s.feature, { style: { color: '#4a6278', weight: 1, dashArray: '3 4', fill: true, fillColor: '#091f2f', fillOpacity: 0.03 }, interactive: false }).addTo(smdLayer);
     });
     const b = L.geoJSON({ type: 'FeatureCollection', features: S.ancFeats }).getBounds();
     if (b.isValid()) map.fitBounds(b, { paddingTopLeft: padTL(), paddingBottomRight: padBR() });
@@ -404,6 +404,7 @@
     document.head.appendChild(st);
     $('#mapLegend').addEventListener('click', e => { const b = e.target.closest('.skey'); if (b) selectSub(S.selSub === b.dataset.sub ? null : b.dataset.sub); });
   }
+  window.COHI_SELECT = (id) => { if (map) selectSub(id); };
   function selectSub(id, keepMatch) {
     S.selSub = id;
     if (!keepMatch) { S.match = null; markLayer.clearLayers(); }
@@ -429,7 +430,7 @@
   function renderPanel() {
     const el = $('#mapPanel'), m = S.match;
     if (m && m.outside) {
-      el.innerHTML = '<div class="res"><div class="res-h" style="background:#2c323b"><small>Outside ANC 1A</small><b>' + esc(m.label) + '</b><span>This address is in ANC ' + esc(m.anc || '—') +
+      el.innerHTML = '<div class="res"><div class="res-h" style="background:#263b4c"><small>Outside ANC 1A</small><b>' + esc(m.label) + '</b><span>This address is in ANC ' + esc(m.anc || '—') +
         '. You can still report issues to 311.</span></div></div>';
       return;
     }
@@ -456,7 +457,7 @@
         rows += '<div class="rrow"><dt>Adopt</dt><dd>' + esc(sub.adopt) + '</dd></div>';
       }
     }
-    el.innerHTML = '<div class="res"><div class="res-h" style="background:' + (sub ? sub.color : '#2c323b') + '"><small>' + (sub ? 'Subarea ' + sub.id : 'Your address') + '</small><b>' +
+    el.innerHTML = '<div class="res"><div class="res-h" style="background:' + (sub ? sub.color : '#263b4c') + '"><small>' + (sub ? 'Subarea ' + sub.id : 'Your address') + '</small><b>' +
       esc(sub ? sub.name : m.label) + '</b>' + (sub ? '<span>' + esc(sub.focus) + '</span>' : '') + '</div><div class="res-b"><dl style="margin:0">' + rows + '</dl>' +
       (sub ? '<ul>' + sub.initiatives.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '') +
       (sub && sub.note ? '<p class="fine no">' + esc(sub.note) + '</p>' : '') +
@@ -494,6 +495,7 @@
     const sf = $('#segFind'); if (sf) sf.addEventListener('click', () => inp.focus());
     $('#addrList').addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick(sugg[+li.dataset.i]); });
     document.addEventListener('click', e => { if (!e.target.closest('.search')) $('#addrList').hidden = true; });
+    window.COHI_LOOKUP = (text) => { inp.value = text; sugg = []; go(); };
     async function go() {
       if (!sugg.length && inp.value.trim().length >= 3) { try { sugg = await marLookup(inp.value.trim()); } catch (e) { sugg = []; } }
       if (sugg[0]) pick(sugg[0]); else $('#mapState').textContent = 'No matching DC address found — try a street number and name.';
@@ -528,7 +530,7 @@
     S.match = m;
     markLayer.clearLayers();
     if (a.lat) {
-      L.circleMarker([a.lat, a.lng], { radius: 10, color: '#fff', weight: 3, fillColor: '#0f172a', fillOpacity: 1 }).addTo(markLayer);
+      L.circleMarker([a.lat, a.lng], { radius: 10, color: '#fff', weight: 3, fillColor: '#091f2f', fillOpacity: 1 }).addTo(markLayer);
       const d = 0.0012; map.fitBounds([[a.lat - d, a.lng - d], [a.lat + d, a.lng + d]], { paddingTopLeft: padTL(), paddingBottomRight: padBR(), maxZoom: 17 });
     }
     selectSub(m.sub || null, true);
