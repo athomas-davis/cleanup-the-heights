@@ -24,7 +24,7 @@ Two pages: `index.html` (the program site) and `signup.html` (volunteer sign-up)
 | Toolkit | Printable flyer, plan and committee report PDFs, Helping Hand supplies, Adopt-A-Block, cleanup log |
 | FAQ | Common questions, kept in `data.js` |
 
-`flyer.html` is a one-page, letter-size flyer with QR codes for the sign-up form and the site. If the site's address changes from `https://athomas-davis.github.io/cleanup-the-heights/`, regenerate `assets/img/qr-signup.svg` and `assets/img/qr-site.svg`.
+`flyer.html` is a one-page, letter-size flyer with QR codes for the sign-up form and the site. If the site's address changes from `https://cleanuptheheights.org/`, regenerate `assets/img/qr-signup.svg` and `assets/img/qr-site.svg`.
 
 ## Volunteer sign-up (`signup.html`)
 
@@ -89,7 +89,7 @@ git remote add origin https://github.com/athomas-davis/cleanup-the-heights.git
 git push -u origin main
 ```
 
-Then go to **Settings → Pages → Deploy from a branch → `main` / root**. The site will be published at `https://athomas-davis.github.io/cleanup-the-heights/`. For a custom domain, add a `CNAME` file.
+Then go to **Settings → Pages → Deploy from a branch → `main` / root**. The site is published at `https://cleanuptheheights.org/` (custom domain, set in Settings → Pages; it also answers at `https://athomas-davis.github.io/cleanup-the-heights/`). For a custom domain, add a `CNAME` file.
 
 ## Local preview
 

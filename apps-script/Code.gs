@@ -25,7 +25,7 @@ const SETTINGS = {
   SEND_CONFIRMATION: true,               // thank-you email to the volunteer
   CHAT_WEBHOOK: '',                      // optional Google Chat or Slack incoming-webhook URL
   FROM_NAME: 'Clean Up the Heights · ANC 1A',
-  SITE_URL: 'https://athomas-davis.github.io/cleanup-the-heights/'
+  SITE_URL: 'https://cleanuptheheights.org/'
 };
 
 const ZONES = {
