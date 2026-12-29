@@ -200,7 +200,7 @@
     { top: 'Advisory Neighborhood', main: 'ANC 1A', mark: 'anc' },
     { top: 'Department of', main: 'Public Works', mark: 'DPW', logo: 'assets/img/partners/dpw.png' },
     { top: 'Office of the', main: 'Clean City', mark: 'OCC', logo: 'assets/img/partners/occ.png' },
-    { top: 'District Department of', main: 'Transportation', mark: 'DDOT', logo: 'assets/img/partners/ddot.png' },
+    { top: 'District Department of', main: 'Transportation', mark: 'DDOT', logo: 'assets/img/partners/ddot.png', logoText: true },
     { top: 'Department of', main: 'Parks & Recreation', mark: 'DPR', logo: 'assets/img/partners/dpr.png' },
     { top: 'Department of', main: 'General Services', mark: 'DGS', logo: 'assets/img/partners/dgs.png' },
     { top: 'Department of', main: 'Energy & Environment', mark: 'DOEE', logo: 'assets/img/partners/doee.png' },

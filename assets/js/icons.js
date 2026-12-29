@@ -51,7 +51,10 @@
     Array.from(el.children).forEach((li, i) => {
       const l = list[i]; if (!l || !l.logo) return;
       const img = new Image();
-      img.onload = () => { li.classList.add('has-logo'); li.innerHTML = '<img class="lk-logo" src="' + esc(l.logo) + '" alt="' + esc((l.top + ' ' + l.main).trim()) + '">'; };
+      img.onload = () => {
+        if (l.logoText) { const mk = li.querySelector('.lk-mark'); li.classList.add('with-logo'); mk.className = 'lk-mark lk-img lk-logo-mark'; mk.innerHTML = '<img src="' + esc(l.logo) + '" alt="">'; return; }
+        li.classList.add('has-logo'); li.innerHTML = '<img class="lk-logo" src="' + esc(l.logo) + '" alt="' + esc((l.top + ' ' + l.main).trim()) + '">';
+      };
       img.src = l.logo;
     });
   };
