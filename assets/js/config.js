@@ -11,6 +11,9 @@ window.COHI_CONFIG = {
   // Where volunteer sign-ups go when no intake endpoint is configured below.
   // Sign-ups open a pre-filled email to this address instead.
   contactEmail: '1A06@anc.dc.gov',
+  // false = every sign-up goes only to contactEmail (current setting).
+  // true  = also copy the volunteer's district commissioner (<SMD>@anc.dc.gov).
+  ccCommissioner: false,
   contactLabel: 'the Permanent Special Committee on Public Life and Neighborhood Planning (SCPL)',
 
   // Optional: the deployed Google Apps Script web-app URL (see README, "Sign-up alerts").

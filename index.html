@@ -18,15 +18,11 @@
     .cs .capsule { justify-content: space-between; }
     .cs .hero { padding-bottom: 0; }
     .cs .hero-copy { position: relative; }
-    .soon { display: inline-flex; align-items: center; gap: 10px; background: var(--coral); color: #fff; font: 800 13px var(--head); letter-spacing: .16em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; margin-bottom: 26px; }
-    .soon .live-dot { background: #fff; }
+    .soon { display: inline-flex; align-items: center; gap: 16px; background: var(--coral); color: #fff; font: 900 clamp(22px, 2.6vw, 34px)/1 var(--head); letter-spacing: .1em; text-transform: uppercase; padding: 16px 30px 16px 24px; border-radius: 999px; margin-bottom: 30px; box-shadow: 0 16px 34px -18px rgba(251, 77, 66, .9); }
+    .soon .live-dot { width: 16px; height: 16px; background: #fff; }
     .soon-note { margin-top: 18px; max-width: 560px; font-size: 16.5px; line-height: 1.6; color: var(--ink-2); }
     .soon-note b { color: var(--ink); }
     .art-wrap { position: relative; min-width: 0; }
-    .stamp { position: absolute; z-index: 3; right: -26px; top: -30px; width: 150px; height: 150px; border-radius: 50%; background: var(--sun); color: var(--ink); display: grid; place-items: center; text-align: center; transform: rotate(10deg); box-shadow: 0 18px 40px -18px rgba(9, 31, 47, .6); }
-    .stamp::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; border: 2px dashed rgba(9, 31, 47, .45); }
-    .stamp b { display: block; font: 900 30px/.9 var(--head); letter-spacing: -.04em; text-transform: uppercase; }
-    .stamp small { display: block; margin-top: 6px; font: 800 10.5px var(--head); letter-spacing: .14em; text-transform: uppercase; }
     .coming { padding: 84px 0 76px; }
     .coming h2 { font-size: clamp(32px, 4.2vw, 54px); font-weight: 900; letter-spacing: -.045em; line-height: 1; max-width: 760px; }
     .coming h2 span { color: var(--coral); }
@@ -47,8 +43,7 @@
     @media (max-width: 1000px) { .coming-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 940px) {
       .cs .hero-grid { grid-template-columns: minmax(0, 1fr); } .cs .hero-grid > * { min-width: 0; }
-      .stamp { width: 112px; height: 112px; right: 8px; top: -40px; } .stamp b { font-size: 24px; }
-    }
+      }
     @media (max-width: 600px) { .coming-grid { grid-template-columns: 1fr; } .coming { padding: 60px 0; } }
   </style>
 </head>
@@ -79,13 +74,7 @@
           </div>
         </div>
         <div class="art-wrap" aria-hidden="true">
-          <div class="stamp"><span><b>Coming<br>soon</b><small>ANC 1A</small></span></div>
           <div class="hero-art collage" id="collage"></div>
-        </div>
-      </div>
-      <div class="ticker" aria-label="About the plan">
-        <div class="ticker-track" id="ticker">
-          <span><b>5</b> subareas</span><span><b>10</b> single-member districts</span><span><b>100+</b> new trees planned</span><span><b>15+</b> public art sites</span><span><b>~23,000</b> neighbors</span><span><b>1</b> plan, adopted July 15, 2026</span>
         </div>
       </div>
     </section>

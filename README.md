@@ -5,6 +5,8 @@ A standalone public site for ANC 1A's neighborhood-wide cleanup, putting the *Co
 Two pages: `index.html` (the program site) and `signup.html` (volunteer sign-up). Both are static and need no build step. The Columbia Heights Clean & Green dashboard serves as its Volunteer Hub.
 
 > **Coming-soon mode.** `index.html` on `main` is currently a coming-soon landing page. The sign-up form (`signup.html`), the printable flyer and the plan PDFs stay live.
+> Sign-ups currently go only to `1A06@anc.dc.gov`. To copy each volunteer's district commissioner again, set `ccCommissioner: true` in `assets/js/config.js` and `CC_COMMISSIONER: true` in `apps-script/Code.gs`.
+> Partner logos: drop official files into `assets/img/partners/` (names listed in that folder's README) and they replace the text badges.
 > The full homepage is saved on the `full-site` branch and in commit `10b50c2`. To launch it, run `git checkout full-site -- index.html` (or `git checkout 10b50c2 -- index.html`), then commit and push.
 
 ## What's on the page

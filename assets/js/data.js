@@ -198,16 +198,16 @@
   // Partner lockups in the "In coordination with" band (named in the plan, not endorsements).
   D.LOCKUPS = [
     { top: 'Advisory Neighborhood', main: 'ANC 1A', mark: 'anc' },
-    { top: 'Department of', main: 'Public Works', mark: 'DPW' },
-    { top: 'Office of the', main: 'Clean City', mark: 'OCC' },
-    { top: 'District Department of', main: 'Transportation', mark: 'DDOT' },
-    { top: 'Department of', main: 'Parks & Recreation', mark: 'DPR' },
-    { top: 'Department of', main: 'General Services', mark: 'DGS' },
-    { top: 'Department of', main: 'Energy & Environment', mark: 'DOEE' },
-    { top: 'Small & Local', main: 'Business Development', mark: 'DSLBD' },
-    { top: 'Ward 1', main: 'Clean Team', mark: 'W1' },
-    { top: 'Nonprofit partner', main: 'Casey Trees', mark: 'CT' },
-    { top: 'DC Commission on the', main: 'Arts & Humanities', mark: 'CAH' }
+    { top: 'Department of', main: 'Public Works', mark: 'DPW', logo: 'assets/img/partners/dpw.png' },
+    { top: 'Office of the', main: 'Clean City', mark: 'OCC', logo: 'assets/img/partners/occ.png' },
+    { top: 'District Department of', main: 'Transportation', mark: 'DDOT', logo: 'assets/img/partners/ddot.png' },
+    { top: 'Department of', main: 'Parks & Recreation', mark: 'DPR', logo: 'assets/img/partners/dpr.png' },
+    { top: 'Department of', main: 'General Services', mark: 'DGS', logo: 'assets/img/partners/dgs.png' },
+    { top: 'Department of', main: 'Energy & Environment', mark: 'DOEE', logo: 'assets/img/partners/doee.png' },
+    { top: 'Small & Local', main: 'Business Development', mark: 'DSLBD', logo: 'assets/img/partners/dslbd.png' },
+    { top: 'Ward 1', main: 'Clean Team', mark: 'W1', logo: 'assets/img/partners/ward1-clean-team.png' },
+    { top: 'Nonprofit partner', main: 'Casey Trees', mark: 'CT', logo: 'assets/img/partners/casey-trees.png' },
+    { top: 'DC Commission on the', main: 'Arts & Humanities', mark: 'CAH', logo: 'assets/img/partners/cah.png' }
   ];
 
   // 311 cleanup taxonomy — the live DC 311 service codes the Clean & Green dashboard reads.

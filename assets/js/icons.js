@@ -47,6 +47,13 @@
     el.innerHTML = list.map(l => '<li class="lockup">' +
       (l.mark === 'anc' ? '<span class="lk-mark lk-img"><img src="assets/img/anc1a-logo-240.png" alt=""></span>' : '<span class="lk-mark">' + esc(l.mark) + '</span>') +
       '<span class="lk-text"><small>' + esc(l.top) + '</small><b>' + esc(l.main) + '</b></span></li>').join('');
+    // Real agency logos: if assets/img/partners/<file> exists, it replaces the text badge.
+    Array.from(el.children).forEach((li, i) => {
+      const l = list[i]; if (!l || !l.logo) return;
+      const img = new Image();
+      img.onload = () => { li.classList.add('has-logo'); li.innerHTML = '<img class="lk-logo" src="' + esc(l.logo) + '" alt="' + esc((l.top + ' ' + l.main).trim()) + '">'; };
+      img.src = l.logo;
+    });
   };
   window.paintIcons = function (root) {
     (root || document).querySelectorAll('i[data-icon]').forEach(el => { el.outerHTML = window.ICON(el.dataset.icon, el.className); });

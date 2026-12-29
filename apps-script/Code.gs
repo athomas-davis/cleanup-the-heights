@@ -18,7 +18,7 @@
 const SETTINGS = {
   SHEET_NAME: 'Signups',
   ALERT_TO: '1A06@anc.dc.gov',          // comma-separated inboxes that get every alert
-  CC_COMMISSIONER: true,                 // also copy <SMD>@anc.dc.gov for the volunteer's district
+  CC_COMMISSIONER: false,                // true = also copy <SMD>@anc.dc.gov for the volunteer's district
   ZONE_LEADS: {                          // optional: a lead's email for each subarea, e.g. A: 'name@example.org'
     A: '', B: '', C: '', D: '', E: ''
   },

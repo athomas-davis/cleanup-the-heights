@@ -130,14 +130,14 @@
       btn.disabled = false;
       return;
     }
-    // No intake configured: open a pre-filled email to the committee, copying the district commissioner.
+    // No intake configured: open a pre-filled email to contactEmail (and the district commissioner if ccCommissioner is on).
     const zone = D.SUBAREAS.find(s => s.id === rec.zone);
     const body = ['New Clean Up the Heights volunteer', '',
       'Name: ' + rec.firstName + ' ' + rec.lastName, 'Email: ' + rec.email, 'Phone: ' + rec.phone, 'Language: ' + rec.language,
       'Block: ' + (rec.block || '—'), 'SMD: ' + rec.smd, 'Preferred zone: ' + (zone ? 'Subarea ' + zone.id + ' — ' + zone.name : rec.zone),
       'Block Pledge: ' + (rec.pledge ? 'Yes' : 'No'), 'Interests: ' + (rec.interests.join('; ') || '—'), 'Availability: ' + (rec.availability.join('; ') || '—'),
       rec.group ? 'Group: ' + rec.group + (rec.groupSize ? ' — ' + rec.groupSize : '') : '', '', rec.notes].filter(x => x !== '').join('\n');
-    const cc = D.ROSTER[rec.smd] ? '&cc=' + rec.smd + '@anc.dc.gov' : '';
+    const cc = C.ccCommissioner && D.ROSTER[rec.smd] && (rec.smd + '@anc.dc.gov').toLowerCase() !== C.contactEmail.toLowerCase() ? '&cc=' + rec.smd + '@anc.dc.gov' : '';
     window.location.href = 'mailto:' + C.contactEmail + '?subject=' + encodeURIComponent('Volunteer sign-up: ' + rec.firstName + ' ' + rec.lastName + ' (' + rec.smd + ')') + cc + '&body=' + encodeURIComponent(body);
     done(rec, false);
     btn.disabled = false;

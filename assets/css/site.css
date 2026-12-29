@@ -805,3 +805,8 @@ select:focus { outline: 3px solid var(--sun); }
   .flap > span { min-width: 17px; height: 26px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .ph-now .ph-dot { animation: none; } .w3-n, .kit-card { transition: none; } }
+
+/* partner band: real logo files when present */
+.lockup.has-logo { padding: 4px 8px; }
+.lk-logo { display: block; height: 56px; width: auto; max-width: 210px; object-fit: contain; filter: grayscale(1); opacity: .85; transition: filter .2s, opacity .2s; }
+.lockup.has-logo:hover .lk-logo { filter: none; opacity: 1; }
