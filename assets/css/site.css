@@ -809,6 +809,7 @@ select:focus { outline: 3px solid var(--sun); }
 /* partner band: real logo files when present */
 .lockup.has-logo { padding: 4px 8px; }
 .lk-logo { display: block; height: 64px; width: auto; max-width: 190px; object-fit: contain; }
+.lk-anc { height: 58px; border-radius: 11px; }
 .lk-logo-mark { background: none !important; border: 0 !important; }
 .lockup.has-logo, .lockup.with-logo, .lockup:has(.lk-img) { filter: none; opacity: 1; }
 .lk-logo-mark img { height: 44px; width: auto; }

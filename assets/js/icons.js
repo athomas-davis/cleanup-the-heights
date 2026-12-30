@@ -44,8 +44,9 @@
   window.renderLockups = function (el, list) {
     if (!el) return;
     const esc = (v) => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    el.innerHTML = list.map(l => '<li class="lockup">' +
-      (l.mark === 'anc' ? '<span class="lk-mark lk-img"><img src="assets/img/anc1a-logo-240.png" alt=""></span>' : '<span class="lk-mark">' + esc(l.mark) + '</span>') +
+    // ANC 1A shows its logo alone; the logo already carries the name.
+    el.innerHTML = list.map(l => l.mark === 'anc' ? '<li class="lockup has-logo"><img class="lk-logo lk-anc" src="assets/img/anc1a-logo-240.png" alt="' + esc(l.top + ' ' + l.main) + '"></li>' : '<li class="lockup">' +
+      '<span class="lk-mark">' + esc(l.mark) + '</span>' +
       '<span class="lk-text"><small>' + esc(l.top) + '</small><b>' + esc(l.main) + '</b></span></li>').join('');
     // Real agency logos: if assets/img/partners/<file> exists, it replaces the text badge.
     Array.from(el.children).forEach((li, i) => {

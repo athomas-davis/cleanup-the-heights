@@ -197,7 +197,7 @@
 
   // Partner lockups in the "In coordination with" band (named in the plan, not endorsements).
   D.LOCKUPS = [
-    { top: 'Advisory Neighborhood', main: 'ANC 1A', mark: 'anc' },
+    { top: 'Advisory Neighborhood', main: 'Commission 1A', mark: 'anc' },
     { top: 'Department of', main: 'Public Works', mark: 'DPW', logo: 'assets/img/partners/dpw.png' },
     { top: 'Office of the', main: 'Clean City', mark: 'OCC', logo: 'assets/img/partners/occ.png' },
     { top: 'District Department of', main: 'Transportation', mark: 'DDOT', logo: 'assets/img/partners/ddot.png', logoText: true },
